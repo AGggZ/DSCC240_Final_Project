@@ -1,11 +1,16 @@
-# DSCC240_Final_Project
-## Data Preprocessing (Lynne) — `01_Data_Preprocessing.ipynb`
-Needs `arxiv-metadata-oai-snapshot.json` (Kaggle) in this folder.
+# arXiv Papers Before and After ChatGPT
+CSC 240 Final Project · Team Cheese Cakies
 
-**Abstracts**
-1. Read all 3.2M papers; field = primary category (8 fields, all physics archives → `physics`); date = v1.
-2. Keep two windows: pre = Jan 2020–Nov 2022, post = Jul 2023–Sep 2025.
-3. Drop pre papers revised after ChatGPT (the stored abstract is the latest version).
-4. Clean text: LaTeX math → `[MATH]` (kept in `math`), citations removed, URLs → `[URL]`, LaTeX commands/accents fixed, line breaks joined.
-5. Drop withdrawn, < 30 words, non-English, and duplicate abstracts.
-6. Save `abstracts_clean.csv.gz` (on Drive, too big for GitHub). Use `abstract` for features; numbers written in LaTeX are in `math`.
+Do arXiv abstracts become less specific after ChatGPT? We compare papers from Jan 2020–Nov 2022 (pre) and Jul 2023–Sep 2025 (post).
+
+## Files
+Run the notebooks in order; each uses the previous one's output.
+
+| File | What it does |
+|---|---|
+| `arxiv-metadata-oai-snapshot.json` | arXiv metadata from [Kaggle](https://www.kaggle.com/datasets/Cornell-University/arxiv). Too big for GitHub: download it into this folder |
+| `01_Data_Preprocessing.ipynb` | Picks the papers in both windows, cleans the abstracts → `abstracts_clean.csv.gz` |
+| `02_Feature_Engineering.ipynb` | Counts numbers/units, hedging words, and promotional words per abstract → `features_abstracts.csv.gz` |
+| `03_Clustering.ipynb` | K-means clusters of abstracts, pre vs. post |
+| `04_Linear_Regression.ipynb` | Regression: did specificity change in each field? Also a pre/post classifier |
+| `05_Logistic_Regression_Classification.ipynb` | Logistic regression classifying papers as pre or post |
