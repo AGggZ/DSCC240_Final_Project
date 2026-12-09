@@ -12,5 +12,4 @@ Run the notebooks in order; each uses the previous one's output.
 | `01_Data_Preprocessing.ipynb` | Picks the papers in both windows, cleans the abstracts → `abstracts_clean.csv.gz` |
 | `02_Feature_Engineering.ipynb` | Counts numbers/units, hedging words, and promotional words per abstract → `features_abstracts.csv.gz` |
 | `03_Clustering.ipynb` | K-means clusters of abstracts, pre vs. post |
-| `04_Linear_Regression.ipynb` | Regression: did specificity change in each field? Also a pre/post classifier |
-| `05_Logistic_Regression_Classification.ipynb` | Logistic regression classifying papers as pre or post |
+| `04_Linear_Regression.ipynb` | OLS: did specificity change in each field? Logistic regression: can the features tell pre from post papers? |
