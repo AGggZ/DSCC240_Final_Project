@@ -1,0 +1,66 @@
+%% ===== PASTE 1: right after the "Dataset Description" paragraph, before \subsection{Descriptive Statistics} =====
+
+\subsection{Data Preprocessing}
+
+The snapshot is a single 4.5~GB JSON Lines file, so we streamed it in two passes. The first pass kept each paper's ID, primary category, and the dates of its first and latest versions; the second pulled the title, abstract, and comments of papers in the two study windows. Each paper was assigned to a field by the archive of its first listed category (e.g., cs.LG $\rightarrow$ cs), with all physics archives (astro-ph, cond-mat, hep-, quant-ph, etc.) merged into a single physics field. After removing the 60,993 pre-window papers revised after ChatGPT's release, 1,031,103 papers remained.
+
+\textit{Text cleaning.} arXiv abstracts are hard-wrapped and contain LaTeX. We applied Unicode NFKC normalization and joined the lines, replaced inline math with a \texttt{[MATH]} placeholder, removed citation and reference commands, replaced URLs with \texttt{[URL]}, converted LaTeX accents and escapes (e.g., \verb|\%| $\rightarrow$ \%), and removed the remaining commands and braces. The removed math was stored in a separate column so that quantities written in LaTeX (e.g., $95\%$) could still be counted during feature engineering. Word counts exclude the placeholders.
+
+\textit{Record filtering.} We then applied four exclusion rules in order (Table~\ref{tab:filter}): withdrawn papers, abstracts shorter than 30 words, non-English abstracts (fewer than 15\% of words being common English function words), and duplicate abstracts. The final dataset contains 1,022,313 abstracts, 99.15\% of eligible papers.
+
+\begin{table}[H]
+\caption{Record filtering}
+\label{tab:filter}
+\centering
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Step & Papers \\
+\midrule
+Eligible papers          & 1,031,103 \\
+Withdrawn                & $-$673 \\
+Too short ($<$30 words)  & $-$7,737 \\
+Non-English              & $-$225 \\
+Duplicate                & $-$155 \\
+\midrule
+Final dataset            & 1,022,313 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% ===== PASTE 2: under the existing \subsection{Descriptive Statistics} heading (it is empty now) =====
+
+Table~\ref{tab:sample} shows the final dataset by field and period. Monthly submissions rose steadily over the study period (Fig.~\ref{fig:monthly}), and the growth was uneven across fields: computer science grew from 33.0\% of new papers in the pre-ChatGPT window to 43.1\% in the post-ChatGPT window. Because pooled pre/post differences would partly reflect this change in field mix rather than changes in writing, all comparisons in this study are made within field, and features are standardized relative to each field's pre-period distribution.
+
+The revision rule also affected fields unevenly. The share of pre-window papers revised after ChatGPT's release ranged from 7.4\% in quantitative biology to 23.8\% in economics, so the exclusion reduced the pre-period samples of economics, mathematics, and statistics the most. Overall, post-ChatGPT abstracts make up 54.5\% of the final dataset, a mild class imbalance that we account for in the classification analysis.
+
+\begin{table}[H]
+\caption{Final dataset by field and period}
+\label{tab:sample}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Field & Pre & Post \\
+\midrule
+cs      & 157,176 & 241,584 \\
+physics & 182,390 & 177,324 \\
+math    &  78,960 &  86,383 \\
+eess    &  23,615 &  25,754 \\
+stat    &  11,969 &  13,325 \\
+q-bio   &   6,137 &   6,238 \\
+econ    &   2,746 &   4,090 \\
+q-fin   &   2,216 &   2,406 \\
+\midrule
+Total   & 465,209 & 557,104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_monthly_submissions.png}
+\caption{Monthly new arXiv submissions, 2018--2026. Shaded regions mark the pre- and post-ChatGPT windows; the dashed line marks ChatGPT's release.}
+\label{fig:monthly}
+\end{figure}
